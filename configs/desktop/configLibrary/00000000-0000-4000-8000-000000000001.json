@@ -10,24 +10,68 @@
   "chatTabEnabled": true,
   "inferenceModels": [
     {
-      "name": "kiro/claude-sonnet-5",
-      "labelOverride": "Claude Sonnet 5 (Fastest Coding)"
+      "name": "agy/claude-3-7-sonnet",
+      "labelOverride": "Claude 3.7 Sonnet (Flagship Pro)"
     },
     {
-      "name": "opencode/gpt-6-astra",
-      "labelOverride": "GPT-6 Astra (Flagship Reasoning)"
+      "name": "agy/claude-3-5-sonnet",
+      "labelOverride": "Claude 3.5 Sonnet (Fastest & Accurate)"
     },
     {
-      "name": "auto/best-coding",
-      "labelOverride": "Auto Best Coding (Smart Auto)"
+      "name": "agy/claude-sonnet-4-6",
+      "labelOverride": "Claude Sonnet 4.6 (Next-Gen)"
     },
     {
-      "name": "auto/claude-opus",
-      "labelOverride": "Claude Opus (Heavy Reasoning)"
+      "name": "agy/claude-opus-4-6-thinking",
+      "labelOverride": "Claude Opus 4.6 Thinking (Deep Architecture)"
     },
     {
-      "name": "gemini/gemini-2.5-pro",
-      "labelOverride": "Gemini 2.5 Pro (Deep Analysis)"
+      "name": "opencode/claude-3-7-sonnet",
+      "labelOverride": "Claude 3.7 Sonnet (OpenCode)"
+    },
+    {
+      "name": "opencode/claude-sonnet-4-5",
+      "labelOverride": "Claude Sonnet 4.5 (OpenCode)"
+    },
+    {
+      "name": "agentrouter/deepseek-v4-flash",
+      "labelOverride": "AgentRouter: DeepSeek V4 Flash"
+    },
+    {
+      "name": "agentrouter/claude-opus-5",
+      "labelOverride": "AgentRouter: Claude Opus 5"
+    },
+    {
+      "name": "agentrouter/gpt-6-astra",
+      "labelOverride": "AgentRouter: GPT-6 Astra"
+    },
+    {
+      "name": "ollama/qwen2.5-coder:14b",
+      "labelOverride": "Local Ollama: Qwen 2.5 Coder 14B"
+    },
+    {
+      "name": "spark/Spark-X2.5-1.7B",
+      "labelOverride": "Local Spark MLX: Spark-X2.5 1.7B"
+    },
+    {
+      "name": "codex/gpt-4o",
+      "labelOverride": "OpenAI: GPT-4o (Codex)"
+    },
+    {
+      "name": "codex/o3-mini",
+      "labelOverride": "OpenAI: o3-mini (Reasoning)"
+    },
+    {
+      "name": "together/deepseek-ai/DeepSeek-V3",
+      "labelOverride": "DeepSeek: DeepSeek-V3"
+    },
+    {
+      "name": "gemini/gemini-2.0-flash",
+      "labelOverride": "Google: Gemini 2.0 Flash"
+    },
+    {
+      "name": "groq/llama-3.3-70b-versatile",
+      "labelOverride": "Meta: Llama 3.3 70B (Groq Turbo)"
     }
   ]
 }
