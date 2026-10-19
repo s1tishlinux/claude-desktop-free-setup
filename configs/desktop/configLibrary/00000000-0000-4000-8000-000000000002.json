@@ -1,0 +1,9 @@
+{
+  "inferenceProvider": "gateway",
+  "inferenceGatewayBaseUrl": "https://agentrouter.org",
+  "inferenceCredentialKind": "static",
+  "inferenceGatewayApiKey": "sk-mw6cEpJBH1Y6fd8sDokiPQ0GYJ8BRqDcjSqBzOU0E5YSFLT4",
+  "isClaudeCodeForDesktopEnabled": true,
+  "coworkTabEnabled": true,
+  "chatTabEnabled": true
+}

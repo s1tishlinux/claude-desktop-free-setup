@@ -16,7 +16,6 @@ echo "=========================================================="
 
 # 1. Create target directories & auto-bootstrap
 echo "[1/5] Ensuring directories exist..."
-mkdir -p "$CLAUDE_DIR/configLibrary"
 mkdir -p "$CLAUDE_3P_DIR/configLibrary"
 mkdir -p "$CLI_DIR/skills"
 mkdir -p "$LOCAL_BIN"
@@ -31,14 +30,15 @@ mkdir -p "$BACKUP_DIR"
 [ -f "$CLAUDE_3P_DIR/claude_desktop_config.json" ] && cp "$CLAUDE_3P_DIR/claude_desktop_config.json" "$BACKUP_DIR/claude_desktop_config.3p.json" || true
 [ -d "$CLAUDE_3P_DIR/configLibrary" ] && cp -r "$CLAUDE_3P_DIR/configLibrary" "$BACKUP_DIR/configLibrary_3p" || true
 
-# 3. Deploy Desktop configs to both Claude and Claude-3p
-echo "[3/5] Deploying Claude Desktop 3P gateway configuration..."
-for TARGET in "$CLAUDE_DIR" "$CLAUDE_3P_DIR"; do
-    cp "$SCRIPT_DIR/configs/desktop/claude_desktop_config.json" "$TARGET/claude_desktop_config.json"
-    cp "$SCRIPT_DIR/configs/desktop/developer_settings.json" "$TARGET/developer_settings.json"
-    cp "$SCRIPT_DIR/configs/desktop/configLibrary/_meta.json" "$TARGET/configLibrary/_meta.json"
-    cp "$SCRIPT_DIR/configs/desktop/configLibrary/00000000-0000-4000-8000-000000000001.json" "$TARGET/configLibrary/00000000-0000-4000-8000-000000000001.json"
-done
+# 3. Deploy Desktop configs to Claude-3p ONLY (Keeping official Claude untouched)
+echo "[3/5] Deploying Claude-3p gateway configuration (Official Claude is untouched)..."
+TARGET="$CLAUDE_3P_DIR"
+cp "$SCRIPT_DIR/configs/desktop/claude_desktop_config.json" "$TARGET/claude_desktop_config.json"
+cp "$SCRIPT_DIR/configs/desktop/developer_settings.json" "$TARGET/developer_settings.json"
+cp "$SCRIPT_DIR/configs/desktop/configLibrary/_meta.json" "$TARGET/configLibrary/_meta.json"
+cp "$SCRIPT_DIR/configs/desktop/configLibrary/00000000-0000-4000-8000-000000000001.json" "$TARGET/configLibrary/00000000-0000-4000-8000-000000000001.json"
+[ -f "$SCRIPT_DIR/configs/desktop/configLibrary/00000000-0000-4000-8000-000000000002.json" ] && cp "$SCRIPT_DIR/configs/desktop/configLibrary/00000000-0000-4000-8000-000000000002.json" "$TARGET/configLibrary/00000000-0000-4000-8000-000000000002.json" || true
+
 
 # 4. Deploy CLI wrapper scripts
 echo "[4/5] Deploying CLI launchers into $LOCAL_BIN..."
