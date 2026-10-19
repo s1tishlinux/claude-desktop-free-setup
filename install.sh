@@ -14,12 +14,13 @@ echo "=========================================================="
 echo "  Claude Code Desktop (Free via OmniRoute) Installer"
 echo "=========================================================="
 
-# 1. Create target directories
+# 1. Create target directories & auto-bootstrap
 echo "[1/5] Ensuring directories exist..."
 mkdir -p "$CLAUDE_DIR/configLibrary"
 mkdir -p "$CLAUDE_3P_DIR/configLibrary"
-mkdir -p "$CLI_DIR"
+mkdir -p "$CLI_DIR/skills"
 mkdir -p "$LOCAL_BIN"
+[ -d "$HOME/projects" ] && mkdir -p "$HOME/projects/.claude/skills" || true
 
 # 2. Backup existing configs
 BACKUP_TS="$(date +%Y%m%d_%H%M%S)"

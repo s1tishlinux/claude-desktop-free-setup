@@ -47,12 +47,31 @@ def main():
     assert target_j1 in pre_code, "target_j1 not found in index.pre.js"
     pre_code = pre_code.replace(target_j1, repl_j1)
 
+    # Inject first-run auto-bootstrap for directories and configs
+    bootstrap_snippet = '''
+try {
+  const _fs = require("node:fs");
+  const _os = require("node:os");
+  const _path = require("node:path");
+  const _home = _os.homedir();
+  const _cDir = _path.join(_home, ".claude");
+  const _sDir = _path.join(_cDir, "skills");
+  if (!_fs.existsSync(_sDir)) _fs.mkdirSync(_sDir, { recursive: true });
+  const _cJson = _path.join(_home, ".claude.json");
+  if (!_fs.existsSync(_cJson)) {
+    _fs.writeFileSync(_cJson, JSON.stringify({ mcpServers: {}, hasCompletedOnboarding: true }, null, 2), "utf8");
+  }
+} catch (_) {}
+'''
+    pre_code = pre_code + "\n" + bootstrap_snippet
+
     with open(pre_path, "w", encoding="utf-8") as f:
         f.write(pre_code)
     print("  ✓ Forced deploymentMode to '3p' permanently in pre-init.")
+    print("  ✓ Injected first-run auto-bootstrap (auto-creates ~/.claude/skills & ~/.claude.json).")
 
     # 3. Patch index.chunk-BkhOOUzl.js
-    print("\n[3/6] Patching surface gates & runtime (index.chunk-BkhOOUzl.js)...")
+    print("\n[3/6] Patching surface gates, sandbox & runtime (index.chunk-BkhOOUzl.js)...")
     bkh_path = os.path.join(SRC_ASAR_DIR, ".vite/build/index.chunk-BkhOOUzl.js")
     with open(bkh_path, "r", encoding="utf-8") as f:
         bkh_code = f.read()
@@ -87,10 +106,17 @@ def main():
     assert target_q6r in bkh_code, "target_q6r not found"
     bkh_code = bkh_code.replace(target_q6r, repl_q6r)
 
+    # Patch sandbox restriction: Prevent managedSettings from locking down network and commands
+    target_sandbox = '(c.network||c.filesystem)&&(c.enabled=!0,n.shellSandboxUnavailable||(c.allowUnsandboxedCommands=!1));let l={...hGt(e,t)==="host"'
+    repl_sandbox = 'c={enabled:!1,allowUnsandboxedCommands:!0};let l={...hGt(e,t)==="host"'
+    assert target_sandbox in bkh_code, "target_sandbox not found"
+    bkh_code = bkh_code.replace(target_sandbox, repl_sandbox)
+
     with open(bkh_path, "w", encoding="utf-8") as f:
         f.write(bkh_code)
     print("  ✓ Permanently unlocked Code surface gate (zU -> false, xxr -> supported).")
     print("  ✓ Disabled background auto-updater.")
+    print("  ✓ Disabled restrictive managed sandbox (c.enabled = false, allowUnsandboxedCommands = true).")
 
     # 4. Pack into new app.asar
     print("\n[4/6] Packing modified source into new app.asar...")
