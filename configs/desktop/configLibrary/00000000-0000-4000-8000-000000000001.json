@@ -1,0 +1,11 @@
+{
+  "inferenceProvider": "gateway",
+  "inferenceGatewayBaseUrl": "http://localhost:20128",
+  "inferenceCredentialKind": "static",
+  "inferenceGatewayApiKey": "sk-d74b5bb8ab173dc9-6d24a2-1d952929",
+  "inferenceGatewayAuthScheme": "bearer",
+  "modelDiscoveryEnabled": true,
+  "isClaudeCodeForDesktopEnabled": true,
+  "coworkTabEnabled": true,
+  "chatTabEnabled": true
+}

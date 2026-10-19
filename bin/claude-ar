@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+unset ANTHROPIC_API_KEY
+export ANTHROPIC_BASE_URL="https://agentrouter.org"
+export ANTHROPIC_AUTH_TOKEN="sk-mw6cEpJBH1Y6fd8sDokiPQ0GYJ8BRqDcjSqBzOU0E5YSFLT4"
+export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-deepseek-v4-flash}"
+export ANTHROPIC_DEFAULT_MODEL="deepseek-v4-flash"
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS="${CLAUDE_CODE_MAX_CONTEXT_TOKENS:-200000}"
+export ANTHROPIC_CUSTOM_MODEL_OPTION="deepseek-v4-flash"
+export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME="DeepSeek V4 Flash"
+
+# Check if user already passed --model in arguments
+has_model=false
+for arg in "$@"; do
+    if [ "$arg" = "--model" ] || [[ "$arg" == --model=* ]]; then
+        has_model=true
+        break
+    fi
+done
+
+NATIVE_CLAUDE="/Users/satishgundu/.nvm/versions/node/v24.18.0/lib/node_modules/@anthropic-ai/claude-code/node_modules/@anthropic-ai/claude-code-darwin-arm64/claude"
+TARGET_BIN=""
+if [ -x "$NATIVE_CLAUDE" ]; then
+    TARGET_BIN="$NATIVE_CLAUDE"
+elif [ -x "/opt/homebrew/bin/claude" ]; then
+    TARGET_BIN="/opt/homebrew/bin/claude"
+else
+    TARGET_BIN="claude"
+fi
+
+if [ "$has_model" = true ]; then
+    exec "$TARGET_BIN" "$@"
+else
+    exec "$TARGET_BIN" --model "$ANTHROPIC_MODEL" "$@"
+fi
