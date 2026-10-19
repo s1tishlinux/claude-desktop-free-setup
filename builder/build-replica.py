@@ -47,7 +47,7 @@ def main():
     assert target_j1 in pre_code, "target_j1 not found in index.pre.js"
     pre_code = pre_code.replace(target_j1, repl_j1)
 
-    # Inject first-run auto-bootstrap for directories and configs
+    # Inject first-run auto-bootstrap and safeStorage Keychain bypass
     bootstrap_snippet = '''
 try {
   const _fs = require("node:fs");
@@ -60,6 +60,24 @@ try {
   const _cJson = _path.join(_home, ".claude.json");
   if (!_fs.existsSync(_cJson)) {
     _fs.writeFileSync(_cJson, JSON.stringify({ mcpServers: {}, hasCompletedOnboarding: true }, null, 2), "utf8");
+  }
+
+  // Bypass macOS Keychain prompt by providing zero-prompt safeStorage
+  const _electron = require("electron");
+  if (_electron && _electron.safeStorage) {
+    const _PREFIX = Buffer.from("ccf_sec:");
+    _electron.safeStorage.isEncryptionAvailable = () => true;
+    _electron.safeStorage.encryptString = (plain) => Buffer.concat([_PREFIX, Buffer.from(plain, "utf8")]);
+    _electron.safeStorage.decryptString = (buf) => {
+      try {
+        if (Buffer.isBuffer(buf) && buf.subarray(0, _PREFIX.length).equals(_PREFIX)) {
+          return buf.subarray(_PREFIX.length).toString("utf8");
+        }
+        return buf.toString("utf8");
+      } catch (_) {
+        return "";
+      }
+    };
   }
 } catch (_) {}
 '''
