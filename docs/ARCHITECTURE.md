@@ -77,10 +77,17 @@ When this flag is enabled in the active profile and the provider is configured a
   "inferenceCredentialKind": "static",
   "inferenceGatewayApiKey": "sk-d74b5bb8ab173dc9-6d24a2-1d952929",
   "inferenceGatewayAuthScheme": "bearer",
-  "modelDiscoveryEnabled": true,
+  "modelDiscoveryEnabled": false,
   "isClaudeCodeForDesktopEnabled": true,
   "coworkTabEnabled": true,
-  "chatTabEnabled": true
+  "chatTabEnabled": true,
+  "inferenceModels": [
+    { "name": "kiro/claude-sonnet-5", "labelOverride": "Claude Sonnet 5 (Fastest Coding)" },
+    { "name": "opencode/gpt-6-astra", "labelOverride": "GPT-6 Astra (Flagship Reasoning)" },
+    { "name": "auto/best-coding", "labelOverride": "Auto Best Coding (Smart Auto)" },
+    { "name": "auto/claude-opus", "labelOverride": "Claude Opus (Heavy Reasoning)" },
+    { "name": "gemini/gemini-2.5-pro", "labelOverride": "Gemini 2.5 Pro (Deep Analysis)" }
+  ]
 }
 ```
 
