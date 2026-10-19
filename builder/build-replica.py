@@ -112,11 +112,23 @@ try {
     assert target_sandbox in bkh_code, "target_sandbox not found"
     bkh_code = bkh_code.replace(target_sandbox, repl_sandbox)
 
+    # Patch model whitelist / blocklist: Allow ALL models (GPT-6 Astra, Gemini, etc.) in the dropdown
+    target_mo = 'function Mo(e){let t=e.toLowerCase();return sCe.test(t)?!1:aCe.test(t)||oCe.some((e=>t.includes(e)))}'
+    repl_mo = 'function Mo(e){return true}'
+    assert target_mo in bkh_code, "target_mo not found"
+    bkh_code = bkh_code.replace(target_mo, repl_mo)
+
+    target_gce = 'function gCe(e){return Mo(e)?{ok:!0}:{ok:!1,reason:"expected a gateway model route referencing an Anthropic model (e.g. claude-sonnet-4-5, anthropic/claude-*). Name routes to match the underlying model."}}'
+    repl_gce = 'function gCe(e){return {ok:!0}}'
+    assert target_gce in bkh_code, "target_gce not found"
+    bkh_code = bkh_code.replace(target_gce, repl_gce)
+
     with open(bkh_path, "w", encoding="utf-8") as f:
         f.write(bkh_code)
     print("  ✓ Permanently unlocked Code surface gate (zU -> false, xxr -> supported).")
     print("  ✓ Disabled background auto-updater.")
     print("  ✓ Disabled restrictive managed sandbox (c.enabled = false, allowUnsandboxedCommands = true).")
+    print("  ✓ Unlocked ALL models in dropdown (bypassed Anthropic sCe blocklist regex for GPT/Astra/Gemini).")
 
     # 4. Pack into new app.asar
     print("\n[4/6] Packing modified source into new app.asar...")
